@@ -79,44 +79,4 @@ state code: PN Pune, TZ Coimbatore, MR Navi Mumbai, ME Nagpur, DC Delhi,
 WR Kolkata, UW Noida, UR/UT Uttarakhand. All are accepted and decoded
 (e.g. U35105PN2026PTC253927 → Maharashtra (Pune), 2026, private limited).
 
-## Honest limits
 
-- **Format-valid ≠ exists.** This checks that a number is *built* correctly.
-  It cannot prove the company/LLP exists, is active, or matches a name.
-  Only official MCA records (which is what FileSure provides) confirm that.
-  The page states this plainly.
-- The NIC code is shown as a code, not decoded into an industry name —
-  the full NIC table is large and a wrong industry label would be worse
-  than an honest code.
-- State/type code tables cover all current codes plus legacy ones seen on
-  older CINs; MCA has not published an official CIN specification, so the
-  tables are built from codes as they appear on issued CINs.
-
-## Deploy (GitHub Pages)
-
-```bash
-git init
-git add index.html cin-core.js test.js README.md
-git commit -m "CIN & LLPIN checker"
-git branch -M main
-git remote add origin https://github.com/<username>/cin-checker.git
-git push -u origin main
-```
-
-Then on GitHub: **Settings → Pages → Source: Deploy from a branch →
-`main` / (root) → Save.** The page goes live at
-`https://<username>.github.io/cin-checker/` within a minute or two.
-No build settings are needed because there is no build step.
-Netlify/Vercel work the same way: drag the folder in, done.
-
-## Submission checklist (FileSure brief)
-
-- [ ] Live link (opens for anyone, no sign-in) — deploy steps above
-- [ ] Public GitHub repo with all code pushed
-- [ ] `ai-chats/` folder with the full, unedited AI chat export as Markdown
-      (export it from the chat itself — do not ask the AI to rewrite it)
-- [ ] ~5 minute video: use the page like a customer, trace one number from
-      input to result, explain decisions, show one thing the AI got wrong
-      and how it was caught (the test suite is a good place to show this)
-- [ ] Submit everything from the "Send your work" tab by
-      **Friday 1 January, 11:59 pm IST**
